@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block titulo %}Minhas publicações · Achadinhos e Perdidinhos{% endblock %}
+{% block conteudo %}
+<section class="secao-publicacoes">
+  <div class="titulo-secao"><div><p class="sobretitulo">MINHA CONTA</p><h1>Minhas publicações</h1></div><a class="botao botao-principal" href="{{ url_for('paginas.nova_publicacao') }}">＋ Publicar item</a></div>
+  {% if publicacoes %}<div class="grade-publicacoes">
+    {% for publicacao in publicacoes %}{% set item = publicacao.getItem() %}
+      <article class="cartao"><a class="cartao-link" href="{{ url_for('paginas.detalhes', publicacao_id=publicacao.getId()) }}" aria-label="Ver {{ item.getTitulo() }}"></a><div class="cartao-corpo"><span class="etiqueta etiqueta-{{ publicacao.getTipo() }}">{{ 'Perdido' if publicacao.getTipo() == 'perdido' else 'Encontrado' }}</span><h3>{{ item.getTitulo() }}</h3><p>{{ item.getCategoria() }} · {{ publicacao.getSituacao() }}</p><p>{{ item.getDescricao() }}</p></div></article>
+    {% endfor %}</div>{% else %}<div class="vazio"><h3>Você ainda não publicou itens</h3><p>Quando criar uma publicação, ela aparecerá aqui.</p><a class="botao botao-principal" href="{{ url_for('paginas.nova_publicacao') }}">Publicar item</a></div>{% endif %}
+</section>
+{% endblock %}

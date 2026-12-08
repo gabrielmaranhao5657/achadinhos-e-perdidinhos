@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block titulo %}Administração · Achadinhos e Perdidinhos{% endblock %}
+{% block conteudo %}
+<section class="secao-publicacoes">
+  <p class="sobretitulo">CONTROLE DO SISTEMA</p><h1>Painel administrativo</h1>
+  <div class="resumo-admin"><article><strong>{{ total_usuarios }}</strong><span>usuários</span></article><article><strong>{{ total_publicacoes }}</strong><span>publicações</span></article></div>
+  <h2>Usuários cadastrados</h2>
+  <div class="tabela-container"><table><thead><tr><th>Nome</th><th>E-mail</th><th>Tipo</th><th>Situação</th><th>Ação</th></tr></thead><tbody>
+    {% for usuario in usuarios %}<tr><td>{{ usuario.pessoa.getNome() }}</td><td>{{ usuario.email }}</td><td>{{ usuario.tipo }}</td><td>{{ 'Ativa' if usuario.ativo else 'Desativada' }}</td><td>
+      {% if usuario.id != usuario_atual.id %}<form method="post" action="{{ url_for('paginas.alterar_status_usuario', usuario_id=usuario.id) }}"><button class="botao botao-secundario" type="submit">{{ 'Desativar' if usuario.ativo else 'Reativar' }}</button></form>{% else %}<span>Conta atual</span>{% endif %}
+    </td></tr>{% endfor %}
+  </tbody></table></div>
+  <h2>Publicações</h2>
+  <div class="tabela-container"><table><thead><tr><th>Título</th><th>Autor</th><th>Situação</th><th>Ações</th></tr></thead><tbody>
+    {% for publicacao in publicacoes %}<tr><td><a href="{{ url_for('paginas.detalhes', publicacao_id=publicacao.getId()) }}">{{ publicacao.getItem().getTitulo() }}</a></td><td>{{ publicacao.getPessoa().getNome() }}</td><td>{{ publicacao.getSituacao() }}</td><td class="acoes-tabela"><a class="botao botao-secundario" href="{{ url_for('paginas.editar_publicacao', publicacao_id=publicacao.getId()) }}">Editar</a><form method="post" action="{{ url_for('paginas.excluir_publicacao', publicacao_id=publicacao.getId()) }}"><button class="botao botao-secundario" type="submit">Excluir</button></form></td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+{% endblock %}

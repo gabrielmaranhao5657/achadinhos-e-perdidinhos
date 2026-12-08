@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block titulo %}Meu perfil · Achadinhos e Perdidinhos{% endblock %}
+{% block conteudo %}
+<section class="formulario-pagina">
+  <div class="cabecalho-formulario"><p class="sobretitulo">MINHA CONTA</p><h1>Editar perfil</h1><p>Tipo: {{ usuario.tipo }}. O e-mail e o tipo não podem ser alterados aqui.</p></div>
+  <form class="formulario" method="post">
+    <label>Nome completo<input name="nome" maxlength="100" required value="{{ usuario.pessoa.getNome() }}"></label>
+    <label>E-mail<input type="email" value="{{ usuario.email }}" disabled></label>
+    <label>WhatsApp<input type="tel" name="whatsapp" required value="{{ usuario.whatsapp }}" placeholder="(98) 99999-9999"><small>Esse número será usado em suas publicações.</small></label>
+    <div class="acoes-formulario"><button class="botao botao-principal" type="submit">Salvar perfil</button></div>
+  </form>
+</section>
+{% endblock %}

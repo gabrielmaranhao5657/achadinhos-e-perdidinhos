@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block titulo %}Achadinhos e Perdidinhos · IFMA{% endblock %}
+{% block conteudo %}
+<section class="boas-vindas">
+  <div>
+    <p class="sobretitulo">ACHADOS E PERDIDOS DO CAMPUS</p>
+    <h1>Um achado pode mudar o dia de alguém.</h1>
+    <p class="introducao">Veja o que foi perdido ou encontrado no IFMA. Reconheceu um item? Fale diretamente com quem publicou.</p>
+  </div>
+  {% if usuario_atual %}
+    <a class="botao botao-principal" href="{{ url_for('paginas.nova_publicacao') }}">＋ Criar publicação</a>
+  {% else %}
+    <a class="botao botao-principal" href="{{ url_for('paginas.entrar') }}">Entre para publicar</a>
+  {% endif %}
+</section>
+
+<section class="secao-publicacoes">
+  <form class="formulario" method="get" action="{{ url_for('paginas.inicio') }}">
+    <div class="campos-linha">
+      <label>Buscar por título
+        <input name="busca" value="{{ busca }}" placeholder="Ex.: mochila preta">
+      </label>
+      <label>Categoria
+        <input name="categoria" value="{{ categoria }}" placeholder="Ex.: Material escolar">
+      </label>
+      <label>Situação
+        <select name="tipo">
+          <option value="">Todos</option>
+          <option value="perdido" {% if tipo == 'perdido' %}selected{% endif %}>Perdidos</option>
+          <option value="encontrado" {% if tipo == 'encontrado' %}selected{% endif %}>Encontrados</option>
+        </select>
+      </label>
+    </div>
+    <button class="botao botao-principal" type="submit">Buscar</button>
+  </form>
+
+  <div class="titulo-secao">
+    <div><p class="sobretitulo">MURAL DO CAMPUS</p><h2>Publicações ativas</h2></div>
+    <span class="contador">{{ publicacoes|length }} {{ 'item' if publicacoes|length == 1 else 'itens' }}</span>
+  </div>
+
+  {% if publicacoes %}
+  <div class="grade-publicacoes">
+    {% for publicacao in publicacoes %}
+      {% set item = publicacao.getItem() %}
+      {% set pessoa = publicacao.getPessoa() %}
+      <article class="cartao">
+        <a class="cartao-link" href="{{ url_for('paginas.detalhes', publicacao_id=publicacao.getId()) }}" aria-label="Ver detalhes de {{ item.getTitulo() }}"></a>
+        {% if item.getFoto() %}
+          <img class="cartao-foto" src="{{ url_for('static', filename='uploads/' ~ item.getFoto()) }}" alt="Foto de {{ item.getDescricao() }}">
+        {% else %}
+          <div class="cartao-foto sem-foto" aria-hidden="true">{% if publicacao.getTipo() == 'perdido' %}⌕{% else %}✳{% endif %}</div>
+        {% endif %}
+        <div class="cartao-corpo">
+          <span class="etiqueta etiqueta-{{ publicacao.getTipo() }}">{% if publicacao.getTipo() == 'perdido' %}Perdido{% else %}Encontrado{% endif %}</span>
+          <h3>{{ item.getTitulo() }}</h3>
+          <p>Categoria: {{ item.getCategoria() }}</p>
+          <p>{{ item.getDescricao() }}</p>
+          <p class="cartao-local">⌖ {{ item.getLocal() }} <span>·</span> {{ item.getData() }}</p>
+          <div class="cartao-rodape">
+            <span>Publicado por {{ pessoa.getNome() }}</span>
+            {% if publicacao.getWhatsapp() %}<a class="link-whatsapp" href="https://wa.me/{{ publicacao.getWhatsapp() }}" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>{% endif %}
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="vazio">
+    <span class="vazio-icone" aria-hidden="true">✳</span>
+    <h3>Nenhuma publicação encontrada</h3>
+    <p>Tente mudar os filtros ou publique um item perdido ou encontrado.</p>
+    {% if usuario_atual %}<a class="botao botao-principal" href="{{ url_for('paginas.nova_publicacao') }}">Criar publicação</a>{% endif %}
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

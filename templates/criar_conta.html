@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block titulo %}Criar conta · Achadinhos e Perdidinhos{% endblock %}
+{% block conteudo %}
+<section class="formulario-pagina">
+  <div class="cabecalho-formulario"><p class="sobretitulo">ACESSO AO CAMPUS</p><h1>Criar conta</h1><p>Use sua conta para publicar e gerenciar seus próprios anúncios.</p></div>
+  <form class="formulario" method="post">
+    <label>Nome completo<input name="nome" maxlength="100" required value="{{ dados.get('nome', '') }}"></label>
+    <label>E-mail<input type="email" name="email" maxlength="254" required value="{{ dados.get('email', '') }}"></label>
+    <label for="whatsapp">WhatsApp</label>
+    <input id="whatsapp" type="tel" name="whatsapp" maxlength="20" autocomplete="tel" required value="{{ dados.get('whatsapp', '') }}" placeholder="(98) 99999-9999">
+    <small>Informe um número com DDD.</small>
+    <label>Tipo de usuário
+      <select name="tipo" required>
+        <option value="">Selecione</option>
+        <option value="Aluno" {% if dados.get('tipo') == 'Aluno' %}selected{% endif %}>Aluno</option>
+        <option value="Professor" {% if dados.get('tipo') == 'Professor' %}selected{% endif %}>Professor</option>
+        <option value="TecnicoAdministrativo" {% if dados.get('tipo') == 'TecnicoAdministrativo' %}selected{% endif %}>Técnico Administrativo</option>
+      </select>
+    </label>
+    <p class="nota-contato">Preencha somente o campo específico do tipo escolhido.</p>
+    <label>Matrícula (alunos)<input name="matricula" maxlength="40" value="{{ dados.get('matricula', '') }}"></label>
+    <label>Disciplina (professores)<input name="disciplina" maxlength="100" value="{{ dados.get('disciplina', '') }}"></label>
+    <label>Setor (técnicos administrativos)<input name="setor" maxlength="100" value="{{ dados.get('setor', '') }}"></label>
+    <label>Senha<input type="password" name="senha" minlength="8" maxlength="128" required autocomplete="new-password"></label>
+    <label>Confirme a senha<input type="password" name="confirmacao" minlength="8" maxlength="128" required autocomplete="new-password"></label>
+    <div class="acoes-formulario"><a class="botao botao-secundario" href="{{ url_for('paginas.inicio') }}">Cancelar</a><button class="botao botao-principal" type="submit">Criar conta</button></div>
+  </form>
+</section>
+{% endblock %}

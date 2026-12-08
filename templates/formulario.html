@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block titulo %}{% if modo_edicao|default(false) %}Editar publicação{% else %}Nova publicação{% endif %} · Achadinhos e Perdidinhos{% endblock %}
+{% block conteudo %}
+<section class="formulario-pagina">
+  <a class="voltar" href="{{ url_for('paginas.inicio') }}">← Voltar ao mural</a>
+  <div class="cabecalho-formulario">
+    <p class="sobretitulo">AJUDE A COMUNIDADE</p>
+    <h1>{% if modo_edicao|default(false) %}Editar publicação{% else %}Publicar um item{% endif %}</h1>
+    <p>Conte o que aconteceu e deixe uma forma de contato para facilitar a devolução.</p>
+  </div>
+  <form class="formulario" method="post" action="{% if modo_edicao|default(false) %}{{ url_for('paginas.editar_publicacao', publicacao_id=publicacao.getId()) }}{% else %}{{ url_for('paginas.nova_publicacao') }}{% endif %}" enctype="multipart/form-data">
+    <fieldset>
+      <legend>Sobre o item</legend>
+      <label>Título
+        <input name="titulo" maxlength="120" required value="{{ dados.get('titulo', '') }}" placeholder="Ex.: Mochila preta">
+      </label>
+      <label>Categoria
+        <input name="categoria" maxlength="50" required value="{{ dados.get('categoria', '') }}" placeholder="Ex.: Material escolar">
+      </label>
+      <label>O que aconteceu?
+        <select name="tipo" required>
+          <option value="">Selecione uma opção</option>
+          <option value="perdido" {% if dados.get('tipo') == 'perdido' %}selected{% endif %}>Perdi um item</option>
+          <option value="encontrado" {% if dados.get('tipo') == 'encontrado' %}selected{% endif %}>Encontrei um item</option>
+        </select>
+      </label>
+      <label>Descrição
+        <textarea name="descricao" rows="3" maxlength="500" required placeholder="Ex.: Garrafa azul com adesivo de estrela">{{ dados.get('descricao', '') }}</textarea>
+      </label>
+      <div class="campos-linha">
+        <label>Local onde foi perdido ou encontrado
+          <input name="local" maxlength="120" required value="{{ dados.get('local', '') }}" placeholder="Ex.: Biblioteca">
+        </label>
+        <label>Data
+          <input type="date" name="data" required value="{{ dados.get('data', '') }}" max="{{ hoje }}">
+        </label>
+      </div>
+      <label class="campo-arquivo">Foto <span>(opcional, até 4 MB)</span>
+        {% if modo_edicao|default(false) and foto_atual %}<small>Foto atual: {{ foto_atual }}</small>{% endif %}
+        <input type="file" name="foto" accept="image/png,image/jpeg,image/gif,image/webp">
+      </label>
+    </fieldset>
+
+    <p class="nota-contato">Publicado por {{ usuario_atual.pessoa.getNome() }}. O WhatsApp vem do seu perfil e pode ser atualizado lá.</p>
+    <div class="acoes-formulario">
+      <a class="botao botao-secundario" href="{{ url_for('paginas.inicio') }}">Cancelar</a>
+      <button class="botao botao-principal" type="submit">{% if modo_edicao|default(false) %}Salvar alterações{% else %}Publicar item{% endif %}</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

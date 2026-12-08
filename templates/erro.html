@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block titulo %}{{ titulo }} · Achadinhos e Perdidinhos{% endblock %}
+{% block conteudo %}
+<section class="vazio pagina-erro">
+  <span class="vazio-icone" aria-hidden="true">!</span>
+  <h1>{{ titulo }}</h1>
+  <p>{{ mensagem }}</p>
+  <a class="botao botao-principal" href="{{ url_for('paginas.inicio') }}">Voltar ao mural</a>
+</section>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block titulo %}Entrar · Achadinhos e Perdidinhos{% endblock %}
+{% block conteudo %}
+<section class="formulario-pagina">
+  <div class="cabecalho-formulario"><p class="sobretitulo">BEM-VINDO DE VOLTA</p><h1>Entrar</h1><p>Acesse suas publicações e seu perfil.</p></div>
+  <form class="formulario" method="post">
+    <input type="hidden" name="proxima" value="{{ proxima }}">
+    <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+    <label>Senha<input type="password" name="senha" autocomplete="current-password" required></label>
+    <div class="acoes-formulario"><a class="botao botao-secundario" href="{{ url_for('paginas.criar_conta') }}">Criar conta</a><button class="botao botao-principal" type="submit">Entrar</button></div>
+  </form>
+</section>
+{% endblock %}

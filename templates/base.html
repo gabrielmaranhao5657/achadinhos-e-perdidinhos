@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#155b43">
+  <title>{% block titulo %}Achadinhos e Perdidinhos{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilo.css') }}">
+</head>
+<body>
+  <header class="topo">
+    <div class="container topo-conteudo">
+      <a class="marca" href="{{ url_for('paginas.inicio') }}">
+        <span class="marca-icone" aria-hidden="true">A+</span>
+        <span>Achadinhos <span class="marca-e">e</span> Perdidinhos<small>IFMA · Campus Santa Inês</small></span>
+      </a>
+      <nav class="navegacao" aria-label="Navegação principal">
+        <a href="{{ url_for('paginas.inicio') }}">Início</a>
+        {% if usuario_atual %}
+          <a href="{{ url_for('paginas.nova_publicacao') }}">Publicar item</a>
+          <a href="{{ url_for('paginas.minhas_publicacoes') }}">Minhas publicações</a>
+          <a href="{{ url_for('paginas.perfil') }}">Meu perfil · {{ usuario_atual.pessoa.getNome() }}</a>
+          <a href="{{ url_for('paginas.perfil') }}">Editar perfil</a>
+          {% if usuario_atual.tipo == 'Administrador' %}<a href="{{ url_for('paginas.painel_admin') }}">Administração</a>{% endif %}
+          <form method="post" action="{{ url_for('paginas.sair') }}"><button class="link-navegacao" type="submit">Sair da conta</button></form>
+        {% else %}
+          <a href="{{ url_for('paginas.entrar') }}">Entrar</a>
+          <a class="botao botao-principal" href="{{ url_for('paginas.criar_conta') }}">Criar conta</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="container conteudo">
+    {% with mensagens = get_flashed_messages(with_categories=true) %}
+      {% if mensagens %}
+        <div class="mensagens" role="status" aria-live="polite">
+          {% for categoria, mensagem in mensagens %}
+            <p class="mensagem mensagem-{{ categoria }}">{{ mensagem }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block conteudo %}{% endblock %}
+  </main>
+
+  <footer class="rodape">
+    <div class="container">Um espaço da comunidade IFMA para ajudar cada item a voltar para casa.</div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block titulo %}{{ publicacao.getItem().getTitulo() }} · Achadinhos e Perdidinhos{% endblock %}
+{% block conteudo %}
+{% set item = publicacao.getItem() %}
+{% set pessoa = publicacao.getPessoa() %}
+<section class="detalhe-pagina">
+  <a class="voltar" href="{{ url_for('paginas.inicio') }}">← Voltar ao mural</a>
+  <article class="detalhe-cartao">
+    {% if item.getFoto() %}
+      <img class="detalhe-foto" src="{{ url_for('static', filename='uploads/' ~ item.getFoto()) }}" alt="Foto de {{ item.getTitulo() }}">
+    {% else %}
+      <div class="detalhe-foto sem-foto" aria-hidden="true">{% if publicacao.getTipo() == 'perdido' %}⌕{% else %}✳{% endif %}</div>
+    {% endif %}
+    <div class="detalhe-corpo">
+      <span class="etiqueta etiqueta-{{ publicacao.getTipo() }}">{% if publicacao.getTipo() == 'perdido' %}Perdido{% else %}Encontrado{% endif %}</span>
+      <h1>{{ item.getTitulo() }}</h1>
+      <p class="detalhe-categoria">Categoria: {{ item.getCategoria() }}</p>
+      <p>{{ item.getDescricao() }}</p>
+      <p class="detalhe-resumo">{{ item.getLocal() }} <span>·</span> {{ item.getData() }}</p>
+      <div class="detalhe-contato">
+        <p>Publicado por <strong>{{ pessoa.getNome() }}</strong></p>
+        {% if publicacao.estaAtiva() and publicacao.getWhatsapp() %}
+          <a class="botao botao-whatsapp" href="https://wa.me/{{ publicacao.getWhatsapp() }}" target="_blank" rel="noopener noreferrer">Conversar pelo WhatsApp ↗</a>
+          <p class="nota-contato">O contato é feito diretamente pelo WhatsApp; o site não possui chat.</p>
+        {% elif not publicacao.estaAtiva() %}
+          <p class="status-resolvido">✓ Este item já foi resolvido.</p>
+        {% else %}
+          <p class="nota-contato">O responsável ainda não informou um WhatsApp.</p>
+        {% endif %}
+      </div>
+      {% if pode_editar %}
+        <div class="acoes-formulario">
+          <a class="botao botao-secundario" href="{{ url_for('paginas.editar_publicacao', publicacao_id=publicacao.getId()) }}">Editar publicação</a>
+          <form method="post" action="{{ url_for('paginas.excluir_publicacao', publicacao_id=publicacao.getId()) }}">
+            <button class="botao botao-secundario" type="submit">Excluir publicação</button>
+          </form>
+          {% if pode_resolver and publicacao.estaAtiva() %}
+            <form method="post" action="{{ url_for('paginas.resolver_publicacao', publicacao_id=publicacao.getId()) }}" class="form-resolver">
+              <button class="botao botao-secundario" type="submit">Marcar como resolvido</button>
+            </form>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </article>
+</section>
+{% endblock %}
